@@ -419,7 +419,9 @@ class DashboardWorkbookSourceTests(unittest.TestCase):
 
     def test_local_manual_mode_has_no_hosted_status_or_periodic_source_check(self):
         self.resolver.return_value = replace(self.source, mode="local", status="local", source_url=None)
-        app = self.app()
+        with patch("dashboard_refresh.mount_browser_refresh") as bridge:
+            app = self.app()
+        bridge.assert_not_called()
         self.assert_rendered(app)
         self.assertFalse(any("GitHub" in value for value in self.messages(app.main, "caption")))
         self.assertFalse(any("GitHub" in value for value in self.messages(app.main, "warning")))

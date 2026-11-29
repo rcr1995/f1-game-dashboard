@@ -39,6 +39,7 @@
 !browser_download.py
 !season_insights.py
 !dashboard_surface.py
+!dashboard_refresh.py
 !workbook_upload.py
 !calendar_review.py
 !championship_circuit.py

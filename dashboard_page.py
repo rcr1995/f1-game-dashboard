@@ -1,4 +1,5 @@
 import streamlit as st
+import dashboard_refresh
 import ui_preferences
 
 import pandas as pd
@@ -1042,8 +1043,9 @@ for warning in workbook_warnings:
     st.warning(warning)
 
 
-@st.fragment(run_every=60)
+@st.fragment(run_every=dashboard_refresh.POLL_SECONDS)
 def _refresh_hosted_workbook(loaded_revision: str) -> None:
+    dashboard_refresh.mount_browser_refresh()
     current = public_workbook.resolve_workbook(bundled)
     if current.fingerprint != loaded_revision:
         st.rerun(scope="app")

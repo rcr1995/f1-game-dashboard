@@ -18,7 +18,7 @@ RUNTIME_MODULES = {
     "secure_image_upload",
     "review_draft_recovery",
     "browser_download", "season_insights",
-    "dashboard_surface", "workbook_upload", "calendar_review",
+    "dashboard_surface", "dashboard_refresh", "workbook_upload", "calendar_review",
     "circuit_records", "circuit_history", "circuit_history_ui",
     "circuit_explorer",
     "championship_circuit", "championship_circuit_ui",

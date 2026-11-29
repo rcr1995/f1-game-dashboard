@@ -386,7 +386,7 @@ def resolve_workbook(
 ) -> WorkbookSource:
     """Select current data without touching the local/manual workbook.
 
-    Call this on dashboard loads (or a 60-second Streamlit fragment). Use
+    Call this on dashboard loads or its periodic refresh fragment. Use
     ``fingerprint`` as the pandas/Streamlit data-cache key, and visibly render
     ``warning`` whenever present. A failed first fetch uses the bundled file
     with ``bundled_fallback`` status; no silent fallback is represented as live.

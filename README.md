@@ -72,9 +72,13 @@ The image intentionally defaults to `F1_ENABLE_RACE_IMPORT=0`. Without approved
 server-side Google/GitHub configuration, `/admin` stays closed and cannot upload
 screenshots or publish workbook changes. The public page now reads the same
 `F1_Standings.xlsx` from `rcr1995/f1-game-dashboard`, branch `main`, using anonymous
-read-only requests. It checks for updates every minute while open and on a new
-visit (with a 60-second server cache). Valid changes refresh the dashboard data
-without an app reboot. Network/GitHub delays can extend this interval.
+read-only requests. Open public pages check every 15 seconds, on returning to
+a tab, and when connectivity returns (with a shared 60-second GitHub cache).
+A separate browser heartbeat also wakes the check after browser suspension.
+Valid changes refresh all dashboard sections automatically, normally within
+about 75 seconds of publication; GitHub/network delays can extend this interval.
+Unchanged checks leave the page and championship playback alone. No browser
+reload or Ctrl+F5 is required. These checks never run inside Admin reviews.
 
 Manual editing is still supported: download the workbook, edit it in Excel, and
 upload/commit it back to the same path on `main`. Preserve required sheet names,
